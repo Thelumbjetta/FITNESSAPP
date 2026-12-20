@@ -1,0 +1,6 @@
+{
+  "name": "Stride & Still",
+  "description": "A calm personal mental and physical fitness tracker for logging daily workouts, mood check-ins, and mind-body trends.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

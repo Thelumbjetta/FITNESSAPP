@@ -1,0 +1,58 @@
+{
+  "packageId": "com.strideandstill.app",
+  "host": "ais-pre-hsgdhkmdyrvlkp7ulckgv2-1040527800996.asia-southeast1.run.app",
+  "name": "Stride & Still",
+  "launcherName": "StrideStill",
+  "display": "standalone",
+  "themeColor": "#1E5245",
+  "navigationColor": "#1E5245",
+  "navigationColorDark": "#0D1117",
+  "navigationDividerColor": "#E4E7EC",
+  "navigationDividerColorDark": "#30363D",
+  "backgroundColor": "#F6F7F9",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-hsgdhkmdyrvlkp7ulckgv2-1040527800996.asia-southeast1.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-hsgdhkmdyrvlkp7ulckgv2-1040527800996.asia-southeast1.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Power Workouts",
+      "shortName": "Workouts",
+      "url": "/?tab=workouts",
+      "chosenIconUrl": "https://ais-pre-hsgdhkmdyrvlkp7ulckgv2-1040527800996.asia-southeast1.run.app/pwa-192x192.png"
+    },
+    {
+      "name": "Mood & Breathing",
+      "shortName": "Mood",
+      "url": "/?tab=mood",
+      "chosenIconUrl": "https://ais-pre-hsgdhkmdyrvlkp7ulckgv2-1040527800996.asia-southeast1.run.app/pwa-192x192.png"
+    },
+    {
+      "name": "Sound Studio",
+      "shortName": "Studio",
+      "url": "/?tab=studio",
+      "chosenIconUrl": "https://ais-pre-hsgdhkmdyrvlkp7ulckgv2-1040527800996.asia-southeast1.run.app/pwa-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-hsgdhkmdyrvlkp7ulckgv2-1040527800996.asia-southeast1.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    },
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "orientation": "portrait",
+  "fingerprints": [],
+  "minSdkVersion": 21
+}

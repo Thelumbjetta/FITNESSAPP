@@ -1,0 +1,20 @@
+{
+  "appId": "com.strideandstill.app",
+  "appName": "Stride & Still",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#F6F7F9",
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#1E5245",
+      "showSpinner": false
+    }
+  }
+}

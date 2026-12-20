@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private fitness, wellness, body height for BMI, and appearance customization preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "weeklyWorkoutGoalMin": { "type": "number" },
+        "weeklySessionsGoal": { "type": "number" },
+        "dailySleepGoalHours": { "type": "number" },
+        "preferredUnit": { "type": "string", "enum": ["km", "mi"] },
+        "dailyStepGoal": { "type": "number" },
+        "dailyTravelGoalKm": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "characterId": { "type": "string", "enum": ["kai", "mira", "devon", "rowan"] },
+        "personalityId": { "type": "string", "enum": ["encouraging", "direct", "calm", "playful", "analytical"] },
+        "themeMode": { "type": "string", "enum": ["light", "dark"] },
+        "accentTheme": { "type": "string", "enum": ["pine", "slate", "teal", "stone", "plum"] },
+        "density": { "type": "string", "enum": ["comfortable", "compact"] },
+        "fontStyle": { "type": "string", "enum": ["outfit", "editorial", "manrope"] },
+        "cornerStyle": { "type": "string", "enum": ["rounded", "soft", "sharp"] },
+        "enabledModules": { "type": "array" },
+        "visibleWidgets": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "weeklyWorkoutGoalMin",
+        "weeklySessionsGoal",
+        "dailySleepGoalHours",
+        "preferredUnit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutEntry": {
+      "title": "Workout Entry",
+      "description": "A single physical workout or movement session logged by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["strength", "cardio", "mobility", "sport", "walk"] },
+        "durationMin": { "type": "number" },
+        "intensity": { "type": "string", "enum": ["light", "moderate", "vigorous"] },
+        "distanceKm": { "type": "number" },
+        "caloriesEst": { "type": "number" },
+        "feelingAfter": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "title", "category", "durationMin", "intensity", "feelingAfter", "notes", "createdAt", "updatedAt"]
+    },
+    "MoodEntry": {
+      "title": "Mood Entry",
+      "description": "A daily mental wellness and mood check-in logged by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timeOfDay": { "type": "string", "enum": ["morning", "afternoon", "evening"] },
+        "moodScore": { "type": "number" },
+        "energyScore": { "type": "number" },
+        "stressScore": { "type": "number" },
+        "sleepHours": { "type": "number" },
+        "mindfulnessMin": { "type": "number" },
+        "factors": { "type": "array" },
+        "note": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "timeOfDay", "moodScore", "energyScore", "stressScore", "sleepHours", "mindfulnessMin", "factors", "note", "createdAt", "updatedAt"]
+    },
+    "TravelEntry": {
+      "title": "Travel Entry",
+      "description": "GPS-tracked or manually entered travel distance session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "mode": { "type": "string", "enum": ["walk", "run", "cycle", "drive", "transit"] },
+        "distanceKm": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "avgSpeedKmh": { "type": "number" },
+        "stepsEst": { "type": "number" },
+        "source": { "type": "string", "enum": ["gps", "manual"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "mode", "distanceKm", "durationMin", "avgSpeedKmh", "stepsEst", "source", "note", "createdAt", "updatedAt"]
+    },
+    "AlarmEntry": {
+      "title": "Alarm Entry",
+      "description": "User alarm or wellness reminder schedule.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "time": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "kind": { "type": "string", "enum": ["alarm", "reminder", "hydration", "movement", "mindfulness"] },
+        "days": { "type": "array" },
+        "enabled": { "type": "boolean" },
+        "soundEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "time", "kind", "days", "enabled", "soundEnabled", "createdAt", "updatedAt"]
+    },
+    "AffirmationEntry": {
+      "title": "Affirmation Entry",
+      "description": "Custom motivational note or affirmation saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "author": { "type": "string", "maxLength": 60 },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "text", "author", "favorite", "createdAt", "updatedAt"]
+    },
+    "WatchReading": {
+      "title": "Watch Reading",
+      "description": "Smartwatch reading captured via Web Bluetooth or manual sync.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "deviceName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heartRateBpm": { "type": "number" },
+        "steps": { "type": "number" },
+        "activeCalories": { "type": "number" },
+        "batteryPct": { "type": "number" },
+        "source": { "type": "string", "enum": ["bluetooth", "manual"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "deviceName", "source", "createdAt", "updatedAt"]
+    },
+    "HabitEntry": {
+      "title": "Habit Entry",
+      "description": "A recurring healthy habit tracked weekly with optional habit-stacking cue.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": { "type": "string", "enum": ["fitness", "mind", "nutrition", "sleep", "hydration", "recovery"] },
+        "frequencyPerWeek": { "type": "number" },
+        "targetLabel": { "type": "string", "maxLength": 32 },
+        "cue": { "type": "string", "maxLength": 80 },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "frequencyPerWeek", "targetLabel", "cue", "archived", "createdAt", "updatedAt"]
+    },
+    "HabitLog": {
+      "title": "Habit Log",
+      "description": "Daily completion record for a habit.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "habitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "habitId", "date", "completed", "createdAt", "updatedAt"]
+    },
+    "HealthLog": {
+      "title": "Health Log",
+      "description": "Daily health condition measurements and vitals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weightKg": { "type": "number" },
+        "restingHrBpm": { "type": "number" },
+        "systolicBp": { "type": "number" },
+        "diastolicBp": { "type": "number" },
+        "hydrationLiters": { "type": "number" },
+        "spo2Pct": { "type": "number" },
+        "bodyTempC": { "type": "number" },
+        "painLevel": { "type": "number" },
+        "recoveryScore": { "type": "number" },
+        "note": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "note", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user goals and customization settings." },
+    "/users/{userId}/workouts/{workoutId}": { "schema": { "$ref": "#/entities/WorkoutEntry" }, "description": "Physical workout logs." },
+    "/users/{userId}/moods/{moodId}": { "schema": { "$ref": "#/entities/MoodEntry" }, "description": "Daily mood check-ins." },
+    "/users/{userId}/travels/{travelId}": { "schema": { "$ref": "#/entities/TravelEntry" }, "description": "GPS and manual travel distance sessions." },
+    "/users/{userId}/alarms/{alarmId}": { "schema": { "$ref": "#/entities/AlarmEntry" }, "description": "Alarms and daily wellness reminders." },
+    "/users/{userId}/affirmations/{affirmationId}": { "schema": { "$ref": "#/entities/AffirmationEntry" }, "description": "Custom motivational quotes and affirmations." },
+    "/users/{userId}/watchReadings/{readingId}": { "schema": { "$ref": "#/entities/WatchReading" }, "description": "Smartwatch heart rate, steps, and battery readings." },
+    "/users/{userId}/habits/{habitId}": { "schema": { "$ref": "#/entities/HabitEntry" }, "description": "Healthy habit definitions and weekly targets." },
+    "/users/{userId}/habitLogs/{logId}": { "schema": { "$ref": "#/entities/HabitLog" }, "description": "Daily habit completion records." },
+    "/users/{userId}/healthLogs/{logId}": { "schema": { "$ref": "#/entities/HealthLog" }, "description": "Health condition vitals and recovery measurements." }
+  }
+}
